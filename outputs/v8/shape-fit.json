@@ -1,0 +1,13 @@
+{
+  "split": "train",
+  "n": 480,
+  "features": 453,
+  "properties": 17,
+  "min_databases_per_feature": 3,
+  "epochs": 100,
+  "learning_rate": 0.7,
+  "l2": 0.012,
+  "bank_sha256": "562d6d54cbfac83829cf528a3b8ca5f101994c9fe5b1a502519beba328900f65",
+  "train_memory_sha256": "25dced1001defe1d96b87e67eb007a106a3b96ac57d0bd76988a0ee63ee563d2",
+  "model_sha256": "236f8cc08a0e9410c260bc10ec554789caa0509886fe5d88eb43bde92fd3cd4b"
+}

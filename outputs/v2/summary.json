@@ -1,0 +1,94 @@
+[
+  {
+    "variant": "off",
+    "correct": 83,
+    "n": 120,
+    "accuracy": 69.16666666666667,
+    "mean_tool_calls": 3.0833333333333335,
+    "max_tool_calls": 5,
+    "prediction_seconds": 7.532894600008149,
+    "scoring_seconds": 18.715014600020368,
+    "repair_checks": 0,
+    "checks_by_family": {},
+    "rescued_ids": [],
+    "regressed_ids": []
+  },
+  {
+    "variant": "schema",
+    "correct": 84,
+    "n": 120,
+    "accuracy": 70.0,
+    "mean_tool_calls": 3.3583333333333334,
+    "max_tool_calls": 8,
+    "prediction_seconds": 8.039051900006598,
+    "scoring_seconds": 19.31724960001884,
+    "repair_checks": 10,
+    "checks_by_family": {
+      "schema": 10
+    },
+    "rescued_ids": [
+      "validation-1b6e5a6dd2d6aa32"
+    ],
+    "regressed_ids": []
+  },
+  {
+    "variant": "aggregation",
+    "correct": 83,
+    "n": 120,
+    "accuracy": 69.16666666666667,
+    "mean_tool_calls": 3.275,
+    "max_tool_calls": 6,
+    "prediction_seconds": 7.828979099984281,
+    "scoring_seconds": 18.42471060002572,
+    "repair_checks": 0,
+    "checks_by_family": {},
+    "rescued_ids": [],
+    "regressed_ids": []
+  },
+  {
+    "variant": "duplicates",
+    "correct": 83,
+    "n": 120,
+    "accuracy": 69.16666666666667,
+    "mean_tool_calls": 3.275,
+    "max_tool_calls": 6,
+    "prediction_seconds": 7.770449699979508,
+    "scoring_seconds": 18.707945700007258,
+    "repair_checks": 0,
+    "checks_by_family": {},
+    "rescued_ids": [],
+    "regressed_ids": []
+  },
+  {
+    "variant": "negation",
+    "correct": 83,
+    "n": 120,
+    "accuracy": 69.16666666666667,
+    "mean_tool_calls": 3.275,
+    "max_tool_calls": 6,
+    "prediction_seconds": 7.825952699990012,
+    "scoring_seconds": 18.3794651000062,
+    "repair_checks": 0,
+    "checks_by_family": {},
+    "rescued_ids": [],
+    "regressed_ids": []
+  },
+  {
+    "variant": "all",
+    "correct": 84,
+    "n": 120,
+    "accuracy": 70.0,
+    "mean_tool_calls": 3.3583333333333334,
+    "max_tool_calls": 8,
+    "prediction_seconds": 8.190923900023336,
+    "scoring_seconds": 18.570831799996085,
+    "repair_checks": 10,
+    "checks_by_family": {
+      "schema": 10
+    },
+    "rescued_ids": [
+      "validation-1b6e5a6dd2d6aa32"
+    ],
+    "regressed_ids": []
+  }
+]

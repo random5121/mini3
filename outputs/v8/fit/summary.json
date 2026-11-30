@@ -1,0 +1,51 @@
+{
+  "split": "train",
+  "databases": 118,
+  "tasks": 480,
+  "features": 36,
+  "model_sha256": "a54f8ad5dd3f3d72d491de067067da7d5774f3fecffbf68a5dde5d0b87a40fc4",
+  "training_bank_sha256": "562d6d54cbfac83829cf528a3b8ca5f101994c9fe5b1a502519beba328900f65",
+  "pool_sizes": {
+    "1": 231,
+    "2": 156,
+    "3": 74,
+    "4": 14,
+    "5": 5
+  },
+  "mixed_label_tasks": 60,
+  "first_candidate_correct": 404,
+  "best_in_pool": 416,
+  "five_fold_db_heldout": [
+    {
+      "margin": 0,
+      "gains": 1,
+      "losses": 0
+    },
+    {
+      "margin": 0.25,
+      "gains": 1,
+      "losses": 0
+    },
+    {
+      "margin": 0.5,
+      "gains": 1,
+      "losses": 0
+    },
+    {
+      "margin": 1,
+      "gains": 1,
+      "losses": 0
+    },
+    {
+      "margin": 2,
+      "gains": 0,
+      "losses": 0
+    },
+    {
+      "margin": 4,
+      "gains": 0,
+      "losses": 0
+    }
+  ],
+  "selected_margin": 1
+}

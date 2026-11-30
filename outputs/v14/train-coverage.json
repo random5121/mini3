@@ -1,0 +1,8 @@
+{
+  "tasks": 480,
+  "candidates": 1308,
+  "baseline": 413,
+  "covered": 423,
+  "selection_errors": 10,
+  "uncovered": 57
+}

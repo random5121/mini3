@@ -1,0 +1,8 @@
+{
+  "schema": false,
+  "aggregation": false,
+  "duplicates": false,
+  "negation": true,
+  "repair_on_public_match": false,
+  "max_repair_checks": 5
+}

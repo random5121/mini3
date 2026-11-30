@@ -1,0 +1,25 @@
+[
+  {
+    "variant": "all",
+    "correct": 81,
+    "n": 120,
+    "accuracy": 67.5,
+    "mean_tool_calls": 4.191666666666666,
+    "max_tool_calls": 8,
+    "prediction_seconds": 8.358190800005104,
+    "scoring_seconds": 19.33890150001389,
+    "repair_checks": 21,
+    "checks_by_family": {
+      "schema": 19,
+      "duplicates": 2
+    },
+    "rescued_ids": [
+      "validation-1b6e5a6dd2d6aa32"
+    ],
+    "regressed_ids": [
+      "validation-34c0d80638e5872e",
+      "validation-a2dca3d2d035fa59",
+      "validation-c8ff43a0c0154538"
+    ]
+  }
+]

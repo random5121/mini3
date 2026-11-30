@@ -1,0 +1,218 @@
+[
+  {
+    "id": "validation-1b6e5a6dd2d6aa32",
+    "sql": "SELECT AVG(\"T2\".\"duration\") AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; files.duration exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-f1a67e3024ea10f2",
+    "sql": "SELECT COUNT(DISTINCT program.Program_ID) AS distinct_programs FROM program INNER JOIN \"broadcast\" ON \"program\".\"Program_ID\" = \"broadcast\".\"Program_ID\" WHERE \"broadcast\".\"Time_of_day\" = 'Night'",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by broadcast; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-3625496ea0b7be64",
+    "sql": "SELECT DISTINCT CMI_Cross_References.source_system_code FROM CMI_Cross_References JOIN Business_Rates ON CMI_Cross_References.cmi_cross_ref_id = Business_Rates.cmi_cross_ref_id JOIN Council_Tax ON CMI_Cross_References.cmi_cross_ref_id = Council_Tax.cmi_cross_ref_id JOIN Customer_Master_Index ON CMI_Cross_References.cmi_cross_ref_id = Customer_Master_Index.cmi_cross_ref_id WHERE Customer_Master_Index.master_customer_id = 'Gottlieb, Becker and Wyman'",
+    "matches_example": false,
+    "error": {
+      "type": "OperationalError",
+      "message": "no such column: Customer_Master_Index.cmi_cross_ref_id"
+    },
+    "submitted": false,
+    "family": "duplicates",
+    "reason": "JOIN output has repeated projected rows or explicit unique intent",
+    "priority": 86
+  },
+  {
+    "id": "validation-2c892f2ef042cedd",
+    "sql": "SELECT COUNT(*) AS song_count FROM song INNER JOIN \"files\" ON \"song\".\"f_id\" = \"files\".\"f_id\" WHERE \"files\".\"duration\" = '4'",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by files; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-5dad6a54f441726e",
+    "sql": "SELECT v.Time FROM Visits_Restaurant AS v JOIN Student AS s ON v.StuID = s.StuID JOIN Restaurant AS r ON v.ResID = r.ResID JOIN Restaurant_Type AS rt ON \"rt\".\"ResTypeID\" = rt.ResTypeID WHERE s.LName = 'Smith' AND s.Fname = 'Linda' AND r.ResName = 'Subway' AND rt.ResTypeName = 'Type of Restaurant' AND rt.ResTypeDescription = 'Subway'",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; Restaurant_Type.ResTypeID exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-f763b72754a444d8",
+    "sql": "SELECT \"Forms\".\"form_name\", COUNT(*) AS form_count FROM Party_Forms INNER JOIN \"Forms\" ON \"Party_Forms\".\"form_id\" = \"Forms\".\"form_id\" GROUP BY \"Forms\".\"form_name\" ORDER BY form_count DESC LIMIT 1",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by Forms; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-2643a95fe295b32a",
+    "sql": "SELECT SUM(\"festival_detail\".\"Num_of_Audience\") AS Total_Audience FROM artwork JOIN nomination ON artwork.Artwork_ID = nomination.Artwork_ID JOIN festival_detail ON nomination.Festival_ID = festival_detail.Festival_ID GROUP BY festival_detail.Festival_ID",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; festival_detail.Num_of_Audience exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-d70a542e503e4a1e",
+    "sql": "SELECT Invoices.invoice_date, Orders.order_id, Orders.order_details FROM Invoices JOIN Orders ON Invoices.invoice_number = \"Invoices\".\"invoice_number\"",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; Invoices.invoice_number exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-c22e5499b1593f40",
+    "sql": "SELECT bridge.id, bridge.name, \"architect\".\"gender\" FROM bridge JOIN architect ON bridge.architect_id = architect.id WHERE NOT architect.gender IS NULL AND (bridge.length_meters + bridge.length_feet) > 10000",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; architect.gender exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-0edb7ecbb4dd054b",
+    "sql": "SELECT program.Name FROM program INNER JOIN \"broadcast\" ON \"program\".\"Program_ID\" = \"broadcast\".\"Program_ID\" WHERE NOT \"broadcast\".\"Time_of_day\" IN ('Morning')",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by broadcast; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-34c0d80638e5872e",
+    "sql": "SELECT Products_for_Hire.product_id FROM Products_for_Hire INNER JOIN \"Products_Booked\" ON \"Products_for_Hire\".\"product_id\" = \"Products_Booked\".\"product_id\" WHERE \"Products_Booked\".\"booked_count\" = 3",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by Products_Booked; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-76a4149a244deca0",
+    "sql": "SELECT \"architect\".\"name\", nationality FROM architect JOIN mill ON architect.id = mill.architect_id WHERE NOT mill.architect_id IS NULL GROUP BY \"architect\".\"name\", nationality ORDER BY \"architect\".\"name\", nationality",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; architect.name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-aae2724405be5c02",
+    "sql": "SELECT COUNT(DISTINCT club.Club_ID) AS total_clubs FROM club JOIN club_rank ON club.Club_ID = club_rank.Club_ID WHERE club_rank.Total < 10",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "duplicates",
+    "reason": "Question counts base entities but JOIN can repeat their PK",
+    "priority": 88
+  },
+  {
+    "id": "validation-a2dca3d2d035fa59",
+    "sql": "SELECT AVG(\"festival_detail\".\"Num_of_Audience\") AS Avg_Audience FROM festival_detail JOIN nomination ON festival_detail.Festival_ID = nomination.Festival_ID WHERE Nomination.Year IN (2008, 2010)",
+    "matches_example": false,
+    "error": {
+      "type": "OperationalError",
+      "message": "no such column: Nomination.Year"
+    },
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; festival_detail.Num_of_Audience exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-a2dca3d2d035fa59",
+    "sql": "SELECT AVG(\"festival_detail\".\"Num_of_Audience\") AS Avg_Audience FROM festival_detail JOIN nomination ON festival_detail.Festival_ID = nomination.Festival_ID WHERE \"festival_detail\".\"Year\" IN (2008, 2010)",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; festival_detail.Year exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-aee6e8c41e83cad0",
+    "sql": "SELECT culture_company.Company_name FROM culture_company JOIN movie ON culture_company.book_club_id = \"culture_company\".\"book_club_id\" WHERE movie.Year = 1999",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; culture_company.book_club_id exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-c8ff43a0c0154538",
+    "sql": "SELECT \"c\".\"Name\" FROM employment AS e JOIN company AS c ON e.Company_ID = c.Company_ID WHERE c.Sales_in_Billion > 200",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; company.Name exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-162091e91ee345b7",
+    "sql": "SELECT \"song\".\"artist_name\", COUNT(song.song_name) AS num_songs FROM song JOIN artist ON song.artist_name = artist.artist_name WHERE song.languages = 'Bangla' GROUP BY \"song\".\"artist_name\" ORDER BY COUNT(song.song_name) DESC LIMIT 3",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; song.artist_name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-162091e91ee345b7",
+    "sql": "SELECT \"artist\".\"artist_name\", COUNT(song.song_name) AS num_songs FROM song JOIN artist ON song.artist_name = artist.artist_name WHERE song.languages = 'Bangla' GROUP BY \"artist\".\"artist_name\" ORDER BY COUNT(song.song_name) DESC LIMIT 3",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; artist.artist_name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-162091e91ee345b7",
+    "sql": "SELECT \"song\".\"artist_name\", COUNT(*) AS num_songs FROM song JOIN artist ON song.artist_name = artist.artist_name WHERE song.languages = 'Bangla' GROUP BY \"song\".\"artist_name\" ORDER BY COUNT(*) DESC LIMIT 3",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; song.artist_name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-9eeaccd2f6fe2c6f",
+    "sql": "SELECT dorm_name, AVG(\"Student\".\"Age\") AS average_age FROM Dorm JOIN Has_amenity ON Dorm.dormid = Has_amenity.dormid JOIN Student ON Has_amenity.amenid = Student.StuID GROUP BY dorm_name",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; Student.Age exists in scope",
+    "priority": 95
+  }
+]

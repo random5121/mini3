@@ -1,0 +1,102 @@
+[
+  {
+    "id": "validation-1b6e5a6dd2d6aa32",
+    "sql": "SELECT AVG(\"T2\".\"duration\") AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; files.duration exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-2c892f2ef042cedd",
+    "sql": "SELECT COUNT(*) AS song_count FROM song INNER JOIN \"files\" ON \"song\".\"f_id\" = \"files\".\"f_id\" WHERE \"files\".\"duration\" = '4'",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by files; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-5dad6a54f441726e",
+    "sql": "SELECT v.Time FROM Visits_Restaurant AS v JOIN Student AS s ON v.StuID = s.StuID JOIN Restaurant AS r ON v.ResID = r.ResID JOIN Restaurant_Type AS rt ON \"rt\".\"ResTypeID\" = rt.ResTypeID WHERE s.LName = 'Smith' AND s.Fname = 'Linda' AND r.ResName = 'Subway' AND rt.ResTypeName = 'Type of Restaurant' AND rt.ResTypeDescription = 'Subway'",
+    "matches_example": true,
+    "error": null,
+    "submitted": true,
+    "family": "schema",
+    "reason": "SQLite column error; Restaurant_Type.ResTypeID exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-f763b72754a444d8",
+    "sql": "SELECT \"Forms\".\"form_name\", COUNT(*) AS form_count FROM Party_Forms INNER JOIN \"Forms\" ON \"Party_Forms\".\"form_id\" = \"Forms\".\"form_id\" GROUP BY \"Forms\".\"form_name\" ORDER BY form_count DESC LIMIT 1",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by Forms; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-2643a95fe295b32a",
+    "sql": "SELECT SUM(\"festival_detail\".\"Num_of_Audience\") AS Total_Audience FROM artwork JOIN nomination ON artwork.Artwork_ID = nomination.Artwork_ID JOIN festival_detail ON nomination.Festival_ID = festival_detail.Festival_ID GROUP BY festival_detail.Festival_ID",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; festival_detail.Num_of_Audience exists in scope",
+    "priority": 95
+  },
+  {
+    "id": "validation-0edb7ecbb4dd054b",
+    "sql": "SELECT program.Name FROM program INNER JOIN \"broadcast\" ON \"program\".\"Program_ID\" = \"broadcast\".\"Program_ID\" WHERE NOT \"broadcast\".\"Time_of_day\" IN ('Morning')",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "Missing column uniquely owned by broadcast; JOIN via declared foreign key",
+    "priority": 88
+  },
+  {
+    "id": "validation-162091e91ee345b7",
+    "sql": "SELECT \"song\".\"artist_name\", COUNT(song.song_name) AS num_songs FROM song JOIN artist ON song.artist_name = artist.artist_name WHERE song.languages = 'Bangla' GROUP BY \"song\".\"artist_name\" ORDER BY COUNT(song.song_name) DESC LIMIT 3",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; song.artist_name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-162091e91ee345b7",
+    "sql": "SELECT \"artist\".\"artist_name\", COUNT(song.song_name) AS num_songs FROM song JOIN artist ON song.artist_name = artist.artist_name WHERE song.languages = 'Bangla' GROUP BY \"artist\".\"artist_name\" ORDER BY COUNT(song.song_name) DESC LIMIT 3",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; artist.artist_name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-162091e91ee345b7",
+    "sql": "SELECT \"song\".\"artist_name\", COUNT(*) AS num_songs FROM song JOIN artist ON song.artist_name = artist.artist_name WHERE song.languages = 'Bangla' GROUP BY \"song\".\"artist_name\" ORDER BY COUNT(*) DESC LIMIT 3",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; song.artist_name exists in scope",
+    "priority": 65
+  },
+  {
+    "id": "validation-9eeaccd2f6fe2c6f",
+    "sql": "SELECT dorm_name, AVG(\"Student\".\"Age\") AS average_age FROM Dorm JOIN Has_amenity ON Dorm.dormid = Has_amenity.dormid JOIN Student ON Has_amenity.amenid = Student.StuID GROUP BY dorm_name",
+    "matches_example": false,
+    "error": null,
+    "submitted": false,
+    "family": "schema",
+    "reason": "SQLite column error; Student.Age exists in scope",
+    "priority": 95
+  }
+]
